@@ -150,7 +150,7 @@ const en = {
     generationFailed: 'Error generating PDF. Please try again.',
   },
   footer: {
-    copyright: '© {year} techniflows',
+    copyright: '© {year} techniflows Inc.',
   },
 };
 
@@ -282,7 +282,7 @@ const ko: Translations = {
     generationFailed: 'PDF 생성 오류가 발생했습니다. 다시 시도해주세요.',
   },
   footer: {
-    copyright: '© {year} 테크니플로우즈(techniflows)',
+    copyright: '© {year} 주식회사 테크니플로우즈',
   },
 };
 

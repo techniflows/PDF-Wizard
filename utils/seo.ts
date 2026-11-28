@@ -4,7 +4,7 @@ import { DEFAULT_LANGUAGE, FEATURE_KEYS, LANGUAGES, LOCALES, getTranslations, ty
 export const SITE_URL = 'https://pdfwizard.dev';
 
 const OG_IMAGE_SIZE = { width: 1200, height: 630 };
-const PUBLISHER = { '@type': 'Organization', name: 'techniflows', url: 'https://www.techniflows.com' };
+const PUBLISHER = { '@type': 'Organization', name: 'techniflows Inc.', url: 'https://www.techniflows.com' };
 
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE_URL).toString();

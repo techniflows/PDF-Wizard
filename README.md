@@ -211,7 +211,7 @@ npm run lint
 
 ## 개발자
 
-- **techniflows** - [https://www.techniflows.com](https://www.techniflows.com)
+- **techniflows Inc.** - [https://www.techniflows.com](https://www.techniflows.com)
 
 ## 감사의 말
 
