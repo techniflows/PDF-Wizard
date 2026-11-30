@@ -14,7 +14,11 @@ const loadPdfDocument = async (blob: Blob): Promise<PDFDocumentProxy> => {
   const pdfjsLib = await loadPdfJs();
   if (!pdfjsLib) throw new Error('PDF.js failed to load');
 
-  return pdfjsLib.getDocument({ data: await blob.arrayBuffer() }).promise;
+  // Glyphs are drawn as paths from their outlines instead of through browser
+  // font faces. Some embedded fonts (HY fonts from Hancom documents) record
+  // glyph bounding boxes that sit lower than the real outlines, and the
+  // browser's text rasterizer clips to those boxes, cutting off glyph tops.
+  return pdfjsLib.getDocument({ data: await blob.arrayBuffer(), disableFontFace: true }).promise;
 };
 
 export type OpenPdf = (blob: Blob) => Promise<PDFDocumentProxy>;
