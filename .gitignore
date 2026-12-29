@@ -44,6 +44,9 @@ public/workbox-*.js
 public/workbox-*.js.map
 public/fallback-*.js
 
+# Copied from pdfjs-dist before development and production builds
+/public/pdfjs/
+
 # local agent tooling
 /.omc/
 /.serena/

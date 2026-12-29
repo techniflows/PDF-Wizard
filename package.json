@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node utils/copyPdfAssets.mjs",
     "dev": "next dev --turbopack",
+    "prebuild": "node utils/copyPdfAssets.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

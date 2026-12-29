@@ -8,46 +8,47 @@ import { iconButton } from './styles';
 interface ZoomableThumbnailProps {
   src: string;
   alt: string;
+  fit: 'contain' | 'cover';
   className?: string;
 }
 
-// 'hover': the preview follows the pointer over the thumbnail and never takes pointer events,
-// so it can't trap the mouse. 'touch': no hover exists, so the preview is a dismissible overlay.
-type ZoomMode = 'hover' | 'touch' | null;
+// Mouse previews let pointer events pass through. Tap and keyboard previews stay open.
+type ZoomMode = 'hover' | 'pinned' | null;
 
-export default function ZoomableThumbnail({ src, alt, className = '' }: ZoomableThumbnailProps) {
+export default function ZoomableThumbnail({ src, alt, fit, className = '' }: ZoomableThumbnailProps) {
   const [zoomMode, setZoomMode] = useState<ZoomMode>(null);
   const t = useTranslations();
 
-  const handleMouseEnter = useCallback(() => setZoomMode('hover'), []);
-  const handleMouseLeave = useCallback(() => {
+  const handlePointerEnter = useCallback((event: React.PointerEvent) => {
+    if (event.pointerType === 'mouse') setZoomMode('hover');
+  }, []);
+  const handlePointerLeave = useCallback(() => {
     setZoomMode((mode) => (mode === 'hover' ? null : mode));
   }, []);
   const handleClose = useCallback(() => setZoomMode(null), []);
-
-  const handleTouchStart = useCallback((e: React.TouchEvent) => {
-    e.preventDefault();
-    setZoomMode('touch');
-  }, []);
 
   const isHover = zoomMode === 'hover';
 
   return (
     <>
-      <div
-        className={`relative cursor-zoom-in overflow-hidden ${className}`}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onTouchStart={handleTouchStart}
+      <button
+        type="button"
+        className={`${iconButton} relative cursor-zoom-in overflow-hidden ${className}`}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
+        onClick={() => setZoomMode((mode) => mode ?? 'pinned')}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') handleClose();
+        }}
       >
         <Image
           src={src}
           alt={alt}
           width={200}
           height={200}
-          className="h-full w-full rounded-md object-cover"
+          className={`h-full w-full rounded-md ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
         />
-      </div>
+      </button>
 
       {zoomMode && (
         <div
