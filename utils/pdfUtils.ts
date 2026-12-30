@@ -18,7 +18,14 @@ const loadPdfDocument = async (blob: Blob): Promise<PDFDocumentProxy> => {
   // font faces. Some embedded fonts (HY fonts from Hancom documents) record
   // glyph bounding boxes that sit lower than the real outlines, and the
   // browser's text rasterizer clips to those boxes, cutting off glyph tops.
-  return pdfjsLib.getDocument({ data: await blob.arrayBuffer(), disableFontFace: true }).promise;
+  return pdfjsLib.getDocument({
+    data: await blob.arrayBuffer(),
+    disableFontFace: true,
+    // Without predefined CMaps, PDF.js silently skips text in some CJK PDFs.
+    cMapUrl: '/pdfjs/cmaps/',
+    cMapPacked: true,
+    standardFontDataUrl: '/pdfjs/standard_fonts/',
+  }).promise;
 };
 
 export type OpenPdf = (blob: Blob) => Promise<PDFDocumentProxy>;

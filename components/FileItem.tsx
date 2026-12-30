@@ -58,6 +58,7 @@ export default function FileItem({ file, onToggleIncluded }: FileItemProps) {
           <ZoomableThumbnail
             src={file.thumbnailUrl || file.url}
             alt={name}
+            fit={file.type === 'application/pdf' ? 'contain' : 'cover'}
             className={`h-full w-full ${excluded ? 'opacity-40 grayscale' : ''}`}
           />
         ) : (
